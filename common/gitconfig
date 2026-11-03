@@ -62,3 +62,4 @@
   add-tag = "!f() { git tag \"$1\" && git push origin \"refs/tags/$1\"; }; f"
   push-tags = push origin --tags
   push-tag = push origin --tags
+  delete-local-tags = "!git tag -l | xargs git tag -d"
