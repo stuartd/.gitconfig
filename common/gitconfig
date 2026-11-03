@@ -1,58 +1,64 @@
 [user]
-	name = stuartd
-	email = stuartd@gmail.com
+  name = stuartd
+  email = stuartd@gmail.com
 
 [help]
-	autocorrect = prompt
+  autocorrect = prompt
 
 [column]
-	ui = auto
+  ui = auto
 
 [branch]
-	sort = -committerdate
+  sort = -committerdate
 
 [tag]
-	sort = version:refname
+  sort = version:refname
 
 [init]
-	defaultBranch = main
+  defaultBranch = main
 
 [diff]
-	algorithm = histogram
-	colorMoved = plain
-	mnemonicPrefix = true
-	renames = true
+  algorithm = histogram
+  colorMoved = plain
+  mnemonicPrefix = true
+  renames = true
 
 [push]
-	default = simple
-	autoSetupRemote = true
-	followTags = true
-	useForceIfIncludes = true
+  default = simple
+  autoSetupRemote = true
+  followTags = true
+  useForceIfIncludes = true
 
 [fetch]
-	prune = true
-	all = true
+  prune = true
+  all = true
 
 [commit]
-	verbose = true
+  verbose = true
 
 [rerere]
-	enabled = true
-	autoUpdate = true
+  enabled = true
+  autoUpdate = true
 
 [core]
-	excludesFile = ~/.gitignore
-	pager = less -FRX
+  excludesFile = ~/.gitignore
+  pager = less -FRX
 
 [rebase]
-	autoSquash = true
-	autoStash = true
-	updateRefs = true
+  autoSquash = true
+  autoStash = true
+  updateRefs = true
 
 [pull]
-	rebase = true
+  rebase = true
 
 [alias]
-	list = log --oneline --abbrev-commit --all --graph --decorate -10
-	lg = log --all -10 --graph --date=relative --pretty=format:\"%C(auto)%h %ad | %s%d [%an]%C(reset)\"
-    hidden = "!git ls-files -v | grep '^S'"
+  # again = !git add -A && git commit --amend --no-edit && git push --force-with-lease
+  list = log --oneline --abbrev-commit --all --graph --decorate -10
+  hidden = "!git ls-files -v | grep '^S'"
+  lg = log --all -10 --graph --date=relative --pretty=format:\"%C(auto)%h %ad | %s%d [%an]%C(reset)\"
+  tags = ls-remote --tags origin
+  delete-tag = push --delete origin tag
+  add-tag = "!f() { git tag \"$1\" && git push origin \"refs/tags/$1\"; }; f"
+  push-tags = push origin --tags
+  push-tag = push origin --tags
