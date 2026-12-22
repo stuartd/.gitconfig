@@ -57,6 +57,7 @@
   list = log --oneline --abbrev-commit --all --graph --decorate -10
   hidden = "!git ls-files -v | grep '^S'"
   lg = log --all -10 --graph --date=relative --pretty=format:\"%C(auto)%h %ad | %s%d [%an]%C(reset)\"
+  list-tags = ls-remote --tags origin
   tags = ls-remote --tags origin
   delete-tag = push --delete origin tag
   add-tag = "!f() { git tag \"$1\" && git push origin \"refs/tags/$1\"; }; f"
